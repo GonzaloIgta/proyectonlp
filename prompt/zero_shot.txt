@@ -27,8 +27,8 @@ Classify the ticket below along three dimensions. For each one, choose exactly O
 
 Ticket:
 """
-Subject: Frequent Loading Problems with Project Dashboard
-Body: Users are encountering frequent loading problems with the project dashboard. This might be due to recent changes in server configuration and increased usage.
+Subject:""
+Body:""
 """
 
 Answer ONLY with a JSON object in this exact format, with no extra text:

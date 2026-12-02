@@ -1,0 +1,70 @@
+{
+  "aciertos": [
+    {
+      "subject": "Pricing Information",
+      "body": "Can you supply a detailed overview of the pricing and billing options for KNIME Docker utilization in financial data analytics? I require an in-depth cost breakdown to plan the project effectively.",
+      "queue": "Billing and Payments",
+      "pred": "Billing and Payments",
+      "type": "Request",
+      "priority": "high"
+    },
+    {
+      "subject": "Assistance Required for Critical Bug in Project Management Tool",
+      "body": "There is a critical bug in the project management tool that is impacting the Figma GitLab integration. This issue seems to be related to recent updates on iOS 15 and Red Enterprise Linux. To better assist you, could you please provide more details about the error message and the steps you have taken so far? This will help us investigate the issue further. If needed, we can schedule a call at your convenience to discuss the matter. Please let us know a suitable time.",
+      "queue": "Product Support",
+      "pred": "Product Support",
+      "type": "Problem",
+      "priority": "medium"
+    },
+    {
+      "subject": "Unauthorized Access to Medical Data Detected",
+      "body": "An unauthorized access to medical data has been detected. It is possible that potential vulnerabilities in the infrastructure due to outdated software could have caused this breach.",
+      "queue": "Returns and Exchanges",
+      "pred": "Returns and Exchanges",
+      "type": "Incident",
+      "priority": "low"
+    },
+    {
+      "subject": null,
+      "body": "customer support, encountering issues while uploading project files for the report. During the attempt, users are met with an error indicating the file format is incompatible. Despite executing multiple troubleshooting steps, including clearing the cache, updating the software, and testing different browsers, the problem continues to persist. The issue might be due to a lack of support for specific file types or a misconfiguration with PHP 8.0. I would greatly appreciate your guidance in resolving this issue, which is currently hindering our progress.",
+      "queue": "Customer Service",
+      "pred": "Customer Service",
+      "type": "Problem",
+      "priority": "medium"
+    }
+  ],
+  "fallos": [
+    {
+      "subject": "Problem with Sony Vegas Pro Integration",
+      "body": "Here is a concise description of the issue: Integration failure with Sony Vegas Pro 18. What happened: Syncing projects failed overnight. Possible reason: API key might have expired. Steps taken: Restarted system, verified API credentials. Please assist in resolving this issue promptly.",
+      "queue": "Technical Support",
+      "pred": "IT Support",
+      "type": "Problem",
+      "priority": "medium"
+    },
+    {
+      "subject": "Request for Additional Guidance on Data Analytics Tools to Optimize Investment Strategies",
+      "body": "I need some additional guidance on data analytics tools to optimize investment strategies. Could you please provide me with some information and resources on this topic? I would appreciate any insights or examples that demonstrate the effectiveness of these tools in improving investment outcomes.",
+      "queue": "Customer Service",
+      "pred": "IT Support",
+      "type": "Request",
+      "priority": "medium"
+    },
+    {
+      "subject": "Support Required for Ubuntu Crash",
+      "body": "Ubuntu has crashed, possibly because of incompatible Apache Hadoop. After restarting and reinstalling Hadoop, the problem still exists.",
+      "queue": "IT Support",
+      "pred": "Technical Support",
+      "type": "Incident",
+      "priority": "low"
+    },
+    {
+      "subject": "Improvement of Digital Brand Visibility",
+      "body": "Customer Support, seeking advice on digital strategies to improve brand visibility for our products. Would be grateful for detailed information on the benefits these services can offer our business. Specifically, we are interested in learning more about the unique approaches that set your company apart. We look forward to your response and hope to collaborate to enhance our brand's online presence.",
+      "queue": "Product Support",
+      "pred": "Returns and Exchanges",
+      "type": "Request",
+      "priority": "medium"
+    }
+  ]
+}
