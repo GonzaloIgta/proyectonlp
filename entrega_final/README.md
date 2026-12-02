@@ -1,0 +1,41 @@
+# E4 – Entrega Final
+
+**Fecha límite:** 13 de enero de 2027, 23:55 · **Peso:** 30 %
+Enunciado: [`../E4-Entrega Final.pdf`](../E4-Entrega%20Final.pdf)
+
+## Qué pide la entrega
+
+1. **Segunda iteración con Transformers**: resolver la misma tarea de E1 (clasificar tickets por `queue`, `type` y `priority`) con el dataset de E2, usando al menos un modelo Transformer de HuggingFace, y comparar con los resultados de E3.
+2. **Otro modelo de NLP para otra tarea** (resumen, generación…): analizar cuál podría usarse con nuestro dataset. Grupo de 1 → basta el análisis; grupo de 2 → hay que usarlo.
+3. **Memoria final**: portada, índice, bibliografía, una sección por entrega (E1–E4) relacionándolas y con lecciones aprendidas al final de cada una, y una sección sincera sobre el uso de IA generativa.
+4. **Código comentado** compartido en GitHub (este repo).
+
+## Decisiones
+
+### Modelo principal: `answerdotai/ModernBERT-base`
+
+- Encoder tipo BERT moderno, ~149M parámetros, 22 capas, contexto de hasta 8.192 tokens (BERT/DistilBERT: 512), solo inglés (nuestros tickets están en inglés).
+- Se usará con `AutoModelForSequenceClassification` + `Trainer` de `transformers` (requiere `transformers >= 4.48`).
+- Mismas particiones y métricas que el SVM de E3 para que la comparación sea directa.
+
+**Descartado:** `convaiinnovations/laya` (ModernBERT-large + cabeza de decisión, ~421M). Usa una clase propia y su paquete `laya` (no funciona con `AutoModelForSequenceClassification`/`Trainer`), el checkpoint base rinde por debajo de la clase mayoritaria sin ajustar, y sus métricas son autoreportadas. Puede mencionarse en el análisis como arquitectura alternativa.
+
+### Segundo modelo (otra tarea): resumen de conversaciones de soporte
+
+Tarea secundaria planteada en E1 y recogida en los siguientes pasos del informe E3:
+
+> Segunda tarea del proyecto: resumen de conversaciones de TweetSumm con un seq2seq con atención, evaluado con ROUGE.
+
+- **Tarea:** resumen (summarization) de conversaciones de atención al cliente.
+- **Datos:** TweetSumm (conversaciones de soporte en Twitter entre clientes y agentes, con resúmenes escritos a mano).
+- **Modelo:** un seq2seq (encoder-decoder) con atención; en E4, un Transformer de HuggingFace para resumen (modelo concreto pendiente de elegir).
+- **Evaluación:** ROUGE.
+
+El informe E3 también propone usar TweetSumm como datos parecidos para pre-entrenar el clasificador.
+
+## Pendiente
+
+- [ ] Fine-tuning de ModernBERT-base y comparación con E3
+- [ ] Elegir el modelo de resumen y analizarlo/usarlo con TweetSumm (ROUGE)
+- [ ] Memoria final
+- [ ] Revisar que el código esté comentado
