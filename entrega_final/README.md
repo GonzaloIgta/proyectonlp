@@ -36,6 +36,9 @@ El informe E3 también propone usar TweetSumm como datos parecidos para pre-entr
 ## Pendiente
 
 - [ ] Fine-tuning de ModernBERT-base y comparación con E3
+  - Hecho en Colab (lr 8e-5, 3 semillas): `queue` 0,672 ± 0,016 F1 test (SVM E3: 0,680) y `priority` 0,663 ± 0,021 (CNN E3: 0,691). Copia en `artifacts/copia_e4_parcial.json`, métricas en `artifacts/resultados_e4.csv`, cuaderno con salidas en `Entrega_4_NLP_colab_parcial.ipynb`.
+  - Falta `type`: Colab se desconectó en la semilla 42. Siguiente paso: notebook que entrene solo `type` y reutilice la copia para `queue`/`priority`; después generar figuras y `resultados_e4.json`.
+  - Opcional si sobra GPU: ajustar el umbral de `high` en prioridad para subir su recall.
 - [ ] Elegir el modelo de resumen y analizarlo/usarlo con TweetSumm (ROUGE)
 - [ ] Memoria final
 - [ ] Revisar que el código esté comentado
