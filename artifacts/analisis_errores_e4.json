@@ -1,0 +1,454 @@
+{
+  "resumen": [
+    {
+      "tarea": "queue",
+      "f1_svm": 0.6799048376246699,
+      "f1_bert": 0.6887084598787256,
+      "err_svm": 0.3175182481751825,
+      "err_bert": 0.32004491858506456,
+      "ambos_fallan": 0.2119595732734419,
+      "ambos_si_indep": 0.1016201018864986,
+      "P(svm falla | bert falla)": 0.6622807017543859,
+      "mismo_error": 0.49801324503311256,
+      "fallan_svm_y_3_semillas": 0.15131948343627175,
+      "test_con_casi_dup_en_train": 0.15693430656934307,
+      "casi_dup_con_etiqueta_distinta": 0.0035778175313059034,
+      "de_los_errores_comunes_casi_dup_distinta": 0.0018552875695732839
+    },
+    {
+      "tarea": "priority",
+      "f1_svm": 0.6848003268309615,
+      "f1_bert": 0.6897851003210377,
+      "err_svm": 0.30404267265581136,
+      "err_bert": 0.2967434025828186,
+      "ambos_fallan": 0.1678832116788321,
+      "ambos_si_indep": 0.09022265721425957,
+      "P(svm falla | bert falla)": 0.565752128666036,
+      "mismo_error": 0.6588628762541806,
+      "fallan_svm_y_3_semillas": 0.10752386299831555,
+      "test_con_casi_dup_en_train": 0.15693430656934307,
+      "casi_dup_con_etiqueta_distinta": 0.0035778175313059034,
+      "de_los_errores_comunes_casi_dup_distinta": 0.0
+    },
+    {
+      "tarea": "type",
+      "f1_svm": 0.8841478432793557,
+      "f1_bert": 0.8990770654126445,
+      "err_svm": 0.11987647389107244,
+      "err_bert": 0.10808534531162269,
+      "ambos_fallan": 0.06232453677709152,
+      "ambos_si_indep": 0.012956890075256286,
+      "P(svm falla | bert falla)": 0.5766233766233766,
+      "mismo_error": 0.990990990990991,
+      "fallan_svm_y_3_semillas": 0.0381807973048849,
+      "test_con_casi_dup_en_train": 0.15693430656934307,
+      "casi_dup_con_etiqueta_distinta": 0.0,
+      "de_los_errores_comunes_casi_dup_distinta": 0.0
+    }
+  ],
+  "ejemplos": [
+    {
+      "tarea": "queue",
+      "cos_vecino": 0.803,
+      "real": "IT Support",
+      "svm": "Product Support",
+      "bert": "Technical Support",
+      "etiqueta_vecino_train": "Product Support",
+      "ticket": "Improve security measures for medical data management systems\nImprove security measures to protect user information in medical data management systems.",
+      "vecino": "Secure Medical Data Management Systems\nImprove security measures for medical data"
+    },
+    {
+      "tarea": "queue",
+      "cos_vecino": 0.788,
+      "real": "Technical Support",
+      "svm": "Billing and Payments",
+      "bert": "Billing and Payments",
+      "etiqueta_vecino_train": "Billing and Payments",
+      "ticket": "Request for Digital Marketing Strategies Information\nCould you provide details on digital marketing strategies that enhance brand growth? Thank you for your assistance.",
+      "vecino": "Could you provide details on how digital marketing strategies can enhance brand growth? Thank you."
+    },
+    {
+      "tarea": "queue",
+      "cos_vecino": 0.786,
+      "real": "Billing and Payments",
+      "svm": "Product Support",
+      "bert": "Customer Service",
+      "etiqueta_vecino_train": "Billing and Payments",
+      "ticket": "Integration of IBM SPSS Statistics 28 for Investment Optimization\nWhich analytics tools can be integrated with IBM SPSS Statistics 28 for the purpose of investment optimization?",
+      "vecino": "Investment Optimization Tools for IBM SPSS Statistics 28\nWhich analytics tools are compatible with IBM SPSS Statistics 28 for investment optimization?"
+    },
+    {
+      "tarea": "queue",
+      "cos_vecino": 0.757,
+      "real": "IT Support",
+      "svm": "Customer Service",
+      "bert": "Technical Support",
+      "etiqueta_vecino_train": "IT Support",
+      "ticket": "Inquiry About Specifications for the Scalable SaaS Project Management Platform\nCould you please provide details on the integration options available?",
+      "vecino": "Inquiry on Specifications and Integration Options for Scalable SaaS Project Management Platform\nCould you please provide details on the specifications and integration options available?"
+    },
+    {
+      "tarea": "queue",
+      "cos_vecino": 0.753,
+      "real": "Technical Support",
+      "svm": "Billing and Payments",
+      "bert": "Billing and Payments",
+      "etiqueta_vecino_train": "Technical Support",
+      "ticket": "Query for Data Analytics Services\nSeeking information on data analytics services for investment optimization. Interested in learning about the services that can help make informed investment decisions. Would appreciate detailed information, including case studies and testimonials from previous clien",
+      "vecino": "Request for Information on Data Analytics Services for Investment Optimization\nCould you provide more details on the data analytics services that assist in investment optimization? I am interested in learning about the services that can help me make informed investment decisions. I would greatly app"
+    },
+    {
+      "tarea": "queue",
+      "cos_vecino": 0.731,
+      "real": "IT Support",
+      "svm": "Customer Service",
+      "bert": "Customer Service",
+      "etiqueta_vecino_train": "IT Support",
+      "ticket": "Inquiry Regarding Digital Marketing Strategy\nDear Customer Support, I am reaching out to inquire about the digital marketing strategies employed by your company to promote brand growth. Could you please provide details on specific tactics and channels used to reach the target audience? I am particul",
+      "vecino": "Inquiry Regarding Digital Marketing Strategies\nDear Customer Support, I am reaching out to inquire about the digital marketing strategies your company employs to promote brand growth. Could you provide specific details about the tactics and channels used to target the audience effectively? I am part"
+    },
+    {
+      "tarea": "priority",
+      "cos_vecino": 0.735,
+      "real": "high",
+      "svm": "low",
+      "bert": "medium",
+      "etiqueta_vecino_train": "high",
+      "ticket": "Support Request: Project Timelines Syncing Issues\nI am encountering problems with project timelines not syncing across my devices. There are suspected integration issues with Adobe After Effects 2021. Despite restarting, verifying connector settings, and updating the SaaS application, the problem st",
+      "vecino": "Support Needed for Project Timelines Synchronization\nProject timelines are not syncing across devices, and there are suspected integration issues with Adobe After Effects 2021. You have already attempted restarting, checking the connector settings, and updating the SaaS application, yet the problem "
+    },
+    {
+      "tarea": "priority",
+      "cos_vecino": 0.723,
+      "real": "low",
+      "svm": "high",
+      "bert": "medium",
+      "etiqueta_vecino_train": "low",
+      "ticket": "Inquiry on Pricing for Project Management SaaS\nHello, I am interested in learning more about your project management SaaS solutions. Could you provide detailed pricing information and features to help me make an informed decision on whether to use your platform? I would greatly appreciate it if you ",
+      "vecino": "Inquiry About Pricing for Project Management SaaS\nDear customer support, I am interested in learning more about your project management SaaS offerings. Could you provide detailed pricing information and features so I can make an informed decision about using your platform? I would greatly appreciate"
+    },
+    {
+      "tarea": "priority",
+      "cos_vecino": 0.718,
+      "real": "medium",
+      "svm": "high",
+      "bert": "high",
+      "etiqueta_vecino_train": "medium",
+      "ticket": "Urgent: Update Website Content to Align with New Brand Messaging\nI require an immediate update to our website content to align with the new brand messaging and digital strategy. Could you provide the necessary support to make these updates so our online presence aligns with our new brand identity?",
+      "vecino": "Update Website Content Promptly Today\nIt's essential to update the website content to align with the new brand messaging and digital strategy. Could you support me in updating the site to maintain consistency with our new brand identity?"
+    },
+    {
+      "tarea": "priority",
+      "cos_vecino": 0.683,
+      "real": "high",
+      "svm": "low",
+      "bert": "medium",
+      "etiqueta_vecino_train": "high",
+      "ticket": "Digital Campaign Incident Report\nRegarding 'Incident: Failed digital campaign. Details: Low engagement, poor conversions. Reason: Inadequate targeting, improper channels. Actions: Modified ads, revised messaging.",
+      "vecino": "Digital Campaign Analysis Report\nRegarding the 'Incident: Failed digital campaign', the situation involved low engagement and poor conversions, primarily due to inadequate targeting and improper channels. Efforts made included modifying ads and refining the messaging."
+    },
+    {
+      "tarea": "priority",
+      "cos_vecino": 0.673,
+      "real": "high",
+      "svm": "medium",
+      "bert": "medium",
+      "etiqueta_vecino_train": "high",
+      "ticket": "Concern Regarding Insecurity in Medical Data System\nFacing unauthorized access attempts on the medical data system. This might be due to insufficient security measures. Passwords have been updated and user access logs have been reviewed, but no resolution has been found. Urgent assistance is needed ",
+      "vecino": "Concern Regarding Security Breach in Medical Data System\nNoticing unauthorized access attempts on the medical data system. This might be due to inadequate security measures. Passwords have been updated and user access logs checked, but no resolution has been found. Urgent assistance is needed to add"
+    },
+    {
+      "tarea": "priority",
+      "cos_vecino": 0.658,
+      "real": "medium",
+      "svm": "low",
+      "bert": "low",
+      "etiqueta_vecino_train": "low",
+      "ticket": "Epson Support Inquiry\nLooking for details on digital strategies to boost brand growth with the Epson WorkForce ES-500W Scanner. Need help to improve brand visibility.",
+      "vecino": "Epson Scanner Support Inquiry\nSeeking to integrate the Epson WorkForce ES-500W Scanner to improve compatibility with current project management tools for optimized workflow."
+    },
+    {
+      "tarea": "type",
+      "cos_vecino": 0.684,
+      "real": "Incident",
+      "svm": "Problem",
+      "bert": "Problem",
+      "etiqueta_vecino_train": "Problem",
+      "ticket": "Slow Performance Issues\nCurrently facing slow performance problems with data analytics on Redis 6.2.",
+      "vecino": "Slow Performance with Redis 6.2\nOur system is currently facing slow performance issues with Redis 6.2, which might be attributed to high traffic and insufficient resources."
+    },
+    {
+      "tarea": "type",
+      "cos_vecino": 0.675,
+      "real": "Incident",
+      "svm": "Problem",
+      "bert": "Problem",
+      "etiqueta_vecino_train": "Problem",
+      "ticket": "Problem with Analytics Dashboard\nThe analytics dashboard on the website is not showing any data.",
+      "vecino": "Problem with Analytics Dashboard Server Migration\nThe analytics dashboard for the website is showing the latest metrics."
+    },
+    {
+      "tarea": "type",
+      "cos_vecino": 0.63,
+      "real": "Problem",
+      "svm": "Incident",
+      "bert": "Incident",
+      "etiqueta_vecino_train": "Incident",
+      "ticket": "Assistance with Brand Engagement\nExperiencing a drop in brand engagement on various platforms.",
+      "vecino": "Reduce Brand Engagement on Various Platforms\nFacing a drop in brand engagement, seeking assistance."
+    },
+    {
+      "tarea": "type",
+      "cos_vecino": 0.615,
+      "real": "Incident",
+      "svm": "Problem",
+      "bert": "Problem",
+      "etiqueta_vecino_train": "Incident",
+      "ticket": "Incorrect invoice issued for this month\nThe invoice is found to be incorrect.",
+      "vecino": "Incorrect Invoice Generated This Month\nThe invoice is inaccurate."
+    },
+    {
+      "tarea": "type",
+      "cos_vecino": 0.614,
+      "real": "Problem",
+      "svm": "Incident",
+      "bert": "Incident",
+      "etiqueta_vecino_train": "Problem",
+      "ticket": "Medical data leak on hospital's network due to poor router security; firmware update suggested\nA medical data leak has been identified on the hospital's network as a result of inadequate router security measures. The affected router model is the Google Nest Wifi Router.",
+      "vecino": "Detection of medical data leak due to inadequate router security on hospital network\nAn incident of medical data leakage has been identified on the hospital's network due to weak router security measures. A recent update to the Google Nest Wifi Router firmware has been installed."
+    },
+    {
+      "tarea": "type",
+      "cos_vecino": 0.606,
+      "real": "Problem",
+      "svm": "Incident",
+      "bert": "Incident",
+      "etiqueta_vecino_train": "Problem",
+      "ticket": "Data Breach in Medical System\nWe have identified a potential data breach in our medical records system, with the probable cause being a vulnerability in a third-party application. To date, we have conducted antivirus scans and reviewed firewall logs.",
+      "vecino": "Security Incident: Potential Data Breach in Health Records\nWe have identified a potential data breach in our patient health records system. It's believed that a security flaw in a third-party application might be the cause. We have conducted antivirus scans and reviewed firewall logs to date."
+    }
+  ],
+  "desacuerdo_por_similitud": [
+    {
+      "tarea": "queue",
+      "similitud": "[0.0, 0.3)",
+      "tickets": 727,
+      "etiqueta_distinta": 0.6671251719394773,
+      "azar": 0.8290895445876614
+    },
+    {
+      "tarea": "queue",
+      "similitud": "[0.3, 0.4)",
+      "tickets": 479,
+      "etiqueta_distinta": 0.4759916492693111,
+      "azar": 0.8290895445876614
+    },
+    {
+      "tarea": "queue",
+      "similitud": "[0.4, 0.5)",
+      "tickets": 343,
+      "etiqueta_distinta": 0.24198250728862974,
+      "azar": 0.8290895445876614
+    },
+    {
+      "tarea": "queue",
+      "similitud": "[0.5, 0.6)",
+      "tickets": 427,
+      "etiqueta_distinta": 0.09836065573770492,
+      "azar": 0.8290895445876614
+    },
+    {
+      "tarea": "queue",
+      "similitud": "[0.6, 0.7)",
+      "tickets": 502,
+      "etiqueta_distinta": 0.029880478087649404,
+      "azar": 0.8290895445876614
+    },
+    {
+      "tarea": "queue",
+      "similitud": "[0.7, 0.8)",
+      "tickets": 525,
+      "etiqueta_distinta": 0.005714285714285714,
+      "azar": 0.8290895445876614
+    },
+    {
+      "tarea": "queue",
+      "similitud": "[0.8, 1.01)",
+      "tickets": 559,
+      "etiqueta_distinta": 0.0035778175313059034,
+      "azar": 0.8290895445876614
+    },
+    {
+      "tarea": "priority",
+      "similitud": "[0.0, 0.3)",
+      "tickets": 727,
+      "etiqueta_distinta": 0.5598349381017882,
+      "azar": 0.6414752932760466
+    },
+    {
+      "tarea": "priority",
+      "similitud": "[0.3, 0.4)",
+      "tickets": 479,
+      "etiqueta_distinta": 0.42379958246346555,
+      "azar": 0.6414752932760466
+    },
+    {
+      "tarea": "priority",
+      "similitud": "[0.4, 0.5)",
+      "tickets": 343,
+      "etiqueta_distinta": 0.19533527696793002,
+      "azar": 0.6414752932760466
+    },
+    {
+      "tarea": "priority",
+      "similitud": "[0.5, 0.6)",
+      "tickets": 427,
+      "etiqueta_distinta": 0.07962529274004684,
+      "azar": 0.6414752932760466
+    },
+    {
+      "tarea": "priority",
+      "similitud": "[0.6, 0.7)",
+      "tickets": 502,
+      "etiqueta_distinta": 0.025896414342629483,
+      "azar": 0.6414752932760466
+    },
+    {
+      "tarea": "priority",
+      "similitud": "[0.7, 0.8)",
+      "tickets": 525,
+      "etiqueta_distinta": 0.0019047619047619048,
+      "azar": 0.6414752932760466
+    },
+    {
+      "tarea": "priority",
+      "similitud": "[0.8, 1.01)",
+      "tickets": 559,
+      "etiqueta_distinta": 0.0035778175313059034,
+      "azar": 0.6414752932760466
+    },
+    {
+      "tarea": "type",
+      "similitud": "[0.0, 0.3)",
+      "tickets": 727,
+      "etiqueta_distinta": 0.3328748280605227,
+      "azar": 0.7043512955408718
+    },
+    {
+      "tarea": "type",
+      "similitud": "[0.3, 0.4)",
+      "tickets": 479,
+      "etiqueta_distinta": 0.1524008350730689,
+      "azar": 0.7043512955408718
+    },
+    {
+      "tarea": "type",
+      "similitud": "[0.4, 0.5)",
+      "tickets": 343,
+      "etiqueta_distinta": 0.06705539358600583,
+      "azar": 0.7043512955408718
+    },
+    {
+      "tarea": "type",
+      "similitud": "[0.5, 0.6)",
+      "tickets": 427,
+      "etiqueta_distinta": 0.02107728337236534,
+      "azar": 0.7043512955408718
+    },
+    {
+      "tarea": "type",
+      "similitud": "[0.6, 0.7)",
+      "tickets": 502,
+      "etiqueta_distinta": 0.01195219123505976,
+      "azar": 0.7043512955408718
+    },
+    {
+      "tarea": "type",
+      "similitud": "[0.7, 0.8)",
+      "tickets": 525,
+      "etiqueta_distinta": 0.0,
+      "azar": 0.7043512955408718
+    },
+    {
+      "tarea": "type",
+      "similitud": "[0.8, 1.01)",
+      "tickets": 559,
+      "etiqueta_distinta": 0.0,
+      "azar": 0.7043512955408718
+    }
+  ],
+  "acierto_por_parafrasis": [
+    {
+      "tarea": "queue",
+      "tiene_parafrasis_en_train(cos>=0.6)": false,
+      "tickets": 1976.0,
+      "acc_svm": 0.4817813765182186,
+      "acc_bert": 0.5,
+      "acc_1nn": 0.5759109311740891
+    },
+    {
+      "tarea": "queue",
+      "tiene_parafrasis_en_train(cos>=0.6)": true,
+      "tickets": 1586.0,
+      "acc_svm": 0.9325346784363178,
+      "acc_bert": 0.9041614123581336,
+      "acc_1nn": 0.987389659520807
+    },
+    {
+      "tarea": "queue",
+      "tiene_parafrasis_en_train(cos>=0.6)": "1nn_f1",
+      "tickets": NaN,
+      "acc_svm": NaN,
+      "acc_bert": NaN,
+      "acc_1nn": 0.7301379188131297
+    },
+    {
+      "tarea": "priority",
+      "tiene_parafrasis_en_train(cos>=0.6)": false,
+      "tickets": 1976.0,
+      "acc_svm": 0.5177125506072875,
+      "acc_bert": 0.5581983805668016,
+      "acc_1nn": 0.6401821862348178
+    },
+    {
+      "tarea": "priority",
+      "tiene_parafrasis_en_train(cos>=0.6)": true,
+      "tickets": 1586.0,
+      "acc_svm": 0.9180327868852459,
+      "acc_bert": 0.8839848675914249,
+      "acc_1nn": 0.9899117276166457
+    },
+    {
+      "tarea": "priority",
+      "tiene_parafrasis_en_train(cos>=0.6)": "1nn_f1",
+      "tickets": NaN,
+      "acc_svm": NaN,
+      "acc_bert": NaN,
+      "acc_1nn": 0.7869838464803802
+    },
+    {
+      "tarea": "type",
+      "tiene_parafrasis_en_train(cos>=0.6)": false,
+      "tickets": 1976.0,
+      "acc_svm": 0.8117408906882592,
+      "acc_bert": 0.833502024291498,
+      "acc_1nn": 0.8243927125506073
+    },
+    {
+      "tarea": "type",
+      "tiene_parafrasis_en_train(cos>=0.6)": true,
+      "tickets": 1586.0,
+      "acc_svm": 0.9653215636822194,
+      "acc_bert": 0.9646910466582598,
+      "acc_1nn": 0.9962168978562421
+    },
+    {
+      "tarea": "type",
+      "tiene_parafrasis_en_train(cos>=0.6)": "1nn_f1",
+      "tickets": NaN,
+      "acc_svm": NaN,
+      "acc_bert": NaN,
+      "acc_1nn": 0.8992335873822225
+    }
+  ]
+}
