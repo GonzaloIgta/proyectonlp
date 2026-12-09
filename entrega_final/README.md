@@ -36,7 +36,7 @@ El informe E3 también propone usar TweetSumm como datos parecidos para pre-entr
 ## Pendiente
 
 - [x] Fine-tuning de ModernBERT-base y comparación con E3
-  - Hecho en Colab (lr 8e-5, 3 semillas): `queue` 0,672 ± 0,016 F1 test (SVM E3: 0,680) y `priority` 0,663 ± 0,021 (CNN E3: 0,691). Copia en `artifacts/copia_e4_parcial.json`, métricas en `artifacts/resultados_e4.csv`, cuaderno con salidas en `Entrega_4_NLP_colab_parcial.ipynb`.
+  - Hecho en Colab (lr 8e-5, 3 semillas): `queue` 0,672 ± 0,016 F1 test (SVM E3: 0,680) y `priority` 0,663 ± 0,021 (CNN E3: 0,691). Copia en `artifacts/copia_e4_parcial.json`, métricas en `artifacts/resultados_e4.csv`.
   - `type` (3 semillas): 0,898 ± 0,000 (CNN E3: 0,894). Resultados completos en `artifacts/resultados_e4.csv`/`.json` y figuras `artifacts/figuras/e4_*.png`; notebook con salidas en `src/Entrega_4_NLP.ipynb`.
   - Análisis de errores (`src/analisis_errores_e4.py` → `artifacts/analisis_errores_e4.json`): SVM y ModernBERT fallan en los mismos tickets. El 44 % del test tiene una paráfrasis en train (coseno TF-IDF ≥ 0,6) con la misma etiqueta casi siempre; ahí aciertan ~90 %, y en el resto ~50 % en cola y prioridad. Un 1-NN sobre TF-IDF supera a todos (cola 0,730, prioridad 0,787, tipo 0,899): el techo viene de los datos sintéticos, no del modelo, y las métricas de E3/E4 están algo infladas por esta fuga.
   - Posible mejora: partición por familias de paráfrasis (GroupShuffleSplit) para medir sin fuga.
