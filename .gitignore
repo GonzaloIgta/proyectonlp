@@ -4,6 +4,11 @@ env/
 __pycache__/
 *.pyc
 
+# Pasadas rápidas de prueba (E4_FAST=1) y checkpoints temporales del Trainer
+artifacts/fast/
+artifacts/e4_checkpoints/
+artifacts/e4_resumen_checkpoints/
+
 # Notas locales de Claude (no se suben)
 CLAUDE.md
 

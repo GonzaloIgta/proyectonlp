@@ -28,8 +28,10 @@ Tarea secundaria planteada en E1 y recogida en los siguientes pasos del informe 
 
 - **Tarea:** resumen (summarization) de conversaciones de atención al cliente.
 - **Datos:** TweetSumm (conversaciones de soporte en Twitter entre clientes y agentes, con resúmenes escritos a mano).
-- **Modelo:** un seq2seq (encoder-decoder) con atención; en E4, un Transformer de HuggingFace para resumen (modelo concreto pendiente de elegir).
-- **Evaluación:** ROUGE.
+- **Modelo:** `google/flan-t5-base` (T5 encoder-decoder, 248M) con fine-tuning en TweetSumm (`Andyrasika/TweetSumm-tuned`, 879/110/110). Comparado con una baseline extractiva (primer turno del cliente + primer turno del agente) y con tres modelos sin ajustar: `facebook/bart-large-cnn` (noticias), `philschmid/bart-large-cnn-samsum` (chats) y FLAN-T5-base zero-shot. El análisis de candidatos (PEGASUS, LLM pequeño…) y su justificación están al principio del cuaderno.
+- **Evaluación:** ROUGE-1/2/L/Lsum (F1, con stemming) en el test de TweetSumm.
+- **Con nuestro dataset:** cada ticket del test de E3 se escribe como conversación (`Customer:` asunto + cuerpo, `Agent:` respuesta) y se resume. Como no hay resúmenes de referencia, se mide la compresión y el ROUGE frente al asunto y se revisan ejemplos a mano.
+- **Cuaderno:** `src/Entrega_4_resumen.ipynb` (Colab con T4; `E4_FAST=1` hace una prueba rápida en `artifacts/fast/`).
 
 El informe E3 también propone usar TweetSumm como datos parecidos para pre-entrenar el clasificador.
 
@@ -41,6 +43,9 @@ El informe E3 también propone usar TweetSumm como datos parecidos para pre-entr
   - Análisis de errores (`src/analisis_errores_e4.py` → `artifacts/analisis_errores_e4.json`): SVM y ModernBERT fallan en los mismos tickets. El 44 % del test tiene una paráfrasis en train (coseno TF-IDF ≥ 0,6) con la misma etiqueta casi siempre; ahí aciertan ~90 %, y en el resto ~50 % en cola y prioridad. Un 1-NN sobre TF-IDF supera a todos (cola 0,730, prioridad 0,787, tipo 0,899): el techo viene de los datos sintéticos, no del modelo, y las métricas de E3/E4 están algo infladas por esta fuga.
   - Posible mejora: partición por familias de paráfrasis (GroupShuffleSplit) para medir sin fuga.
   - Opcional si sobra GPU: ajustar el umbral de `high` en prioridad para subir su recall.
-- [ ] Elegir el modelo de resumen y analizarlo/usarlo con TweetSumm (ROUGE)
+- [ ] Resumen con TweetSumm (ROUGE) y aplicación a los tickets
+  - [x] Análisis de modelos, elección (FLAN-T5-base) y cuaderno `src/Entrega_4_resumen.ipynb`, probado en local con `E4_FAST=1`
+  - [ ] Ejecución completa en Colab (3 zero-shot + 3 semillas de fine-tuning) y subir `artifacts/` (`resultados_resumen_e4.*`, `e4_resumen_*.csv`, `e4_resumen_ejecuciones.json`, figuras `e4_05`–`e4_07`)
+  - [ ] Escribir las conclusiones del cuaderno con los números
 - [ ] Memoria final
 - [ ] Revisar que el código esté comentado
