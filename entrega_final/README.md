@@ -31,7 +31,7 @@ Tarea secundaria planteada en E1 y recogida en los siguientes pasos del informe 
 - **Modelo:** `google/flan-t5-base` (T5 encoder-decoder, 248M) con fine-tuning en TweetSumm (`Andyrasika/TweetSumm-tuned`, 879/110/110). Hay una copia en `data/tweetsumm/` (`train`/`validation`/`test.parquet`) que el cuaderno lee antes de intentar descargarlo. Comparado con una baseline extractiva (primer turno del cliente + primer turno del agente) y con tres modelos sin ajustar: `facebook/bart-large-cnn` (noticias), `philschmid/bart-large-cnn-samsum` (chats) y FLAN-T5-base zero-shot. El análisis de candidatos (PEGASUS, LLM pequeño…) y su justificación están al principio del cuaderno.
 - **Evaluación:** ROUGE-1/2/L/Lsum (F1, con stemming) en el test de TweetSumm.
 - **Con nuestro dataset:** cada ticket del test de E3 se escribe como conversación (`Customer:` asunto + cuerpo, `Agent:` respuesta) y se resume. Como no hay resúmenes de referencia, se mide la compresión y el ROUGE frente al asunto y se revisan ejemplos a mano.
-- **Cuaderno:** `src/Entrega_4_resumen.ipynb` (Colab con T4; `E4_FAST=1` hace una prueba rápida en `artifacts/fast/`).
+- **Cuaderno:** `src/Entrega_4_NLP.ipynb` (parte B) (Colab con T4; `E4_FAST=1` hace una prueba rápida en `artifacts/fast/`).
 
 El informe E3 también propone usar TweetSumm como datos parecidos para pre-entrenar el clasificador.
 
@@ -44,8 +44,10 @@ El informe E3 también propone usar TweetSumm como datos parecidos para pre-entr
   - Posible mejora: partición por familias de paráfrasis (GroupShuffleSplit) para medir sin fuga.
   - Opcional si sobra GPU: ajustar el umbral de `high` en prioridad para subir su recall.
 - [ ] Resumen con TweetSumm (ROUGE) y aplicación a los tickets
-  - [x] Análisis de modelos, elección (FLAN-T5-base) y cuaderno `src/Entrega_4_resumen.ipynb`, probado en local con `E4_FAST=1`
-  - [ ] Ejecución completa en Colab (3 zero-shot + 3 semillas de fine-tuning) y subir `artifacts/` (`resultados_resumen_e4.*`, `e4_resumen_*.csv`, `e4_resumen_ejecuciones.json`, figuras `e4_05`–`e4_07`)
-  - [ ] Escribir las conclusiones del cuaderno con los números
+  - [x] Análisis de modelos, elección (FLAN-T5-base) y cuaderno `src/Entrega_4_NLP.ipynb` (parte B), probado en local con `E4_FAST=1`
+  - [x] Ejecución completa en Colab (3 zero-shot + 3 semillas de fine-tuning) y subida de `artifacts/` (`resultados_resumen_e4.*`, `e4_resumen_*.csv`, `e4_resumen_ejecuciones.json`, figuras `e4_05`–`e4_07`)
+  - [x] Conclusiones del cuaderno con los números
+  - Resultados (ROUGE F1 x100, test de TweetSumm): FLAN-T5-base ajustado ROUGE-L 37,4 ± 0,4 (3 semillas) frente a 25,7 de BART-SAMSum, 25,0 de BART-CNN, 19,9 de FLAN-T5-base sin ajustar y 21,4 de la baseline extractiva. Tickets (200 del test de E3): resumen de 38,5 palabras de media frente a 123 de la conversación.
+  - [ ] Revisar a mano los errores típicos de los resúmenes de tickets (`artifacts/e4_resumen_tickets.csv`)
 - [ ] Memoria final
 - [ ] Revisar que el código esté comentado
