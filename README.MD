@@ -14,7 +14,7 @@ pip install -r requirements.txt
 # pip install torch --index-url https://download.pytorch.org/whl/cu126
 ```
 
-- **E2:** abrir `src/tickets_pipeline.ipynb` y ejecutar todas las celdas en orden (con `src/` como directorio de trabajo).
+- **E2:** abrir `src/Entrega_2_NLP.ipynb` y ejecutar todas las celdas en orden (con `src/` como directorio de trabajo).
 - **E3:** abrir [`src/Entrega_3_NLP.ipynb`](src/Entrega_3_NLP.ipynb) y ejecutar todas las celdas en orden (funciona tanto desde `src/` como desde la raíz). Para una prueba rápida con el 20 % de los datos, 1 semilla y 2 épocas, definir `E3_FAST=1`.
 
 ---
@@ -58,7 +58,7 @@ La guía de estudio [`informe/Guia_E3_para_entenderla.pdf`](informe/Guia_E3_para
 
 ## Entrega 2 (E2) · Procesamiento y análisis de datos
 
-Todo el código y la explicación de E2 están en [`src/tickets_pipeline.ipynb`](src/tickets_pipeline.ipynb). La primera vez descarga el dataset y GloVe/Word2Vec a la caché de gensim.
+Todo el código y la explicación de E2 están en [`src/Entrega_2_NLP.ipynb`](src/Entrega_2_NLP.ipynb). La primera vez descarga el dataset y GloVe/Word2Vec a la caché de gensim.
 
 ### 0. Datos y limpieza (secciones 1-2 del notebook)
 
@@ -115,7 +115,7 @@ Salida en `data/tickets/export/` (`tickets_processed.jsonl`, `manifest.json`) y 
 
 ```
 src/
-  tickets_pipeline.ipynb        # E2: limpieza, tokenización, TF-IDF, embeddings y exportación
+  Entrega_2_NLP.ipynb           # E2: limpieza, tokenización, TF-IDF, embeddings y exportación
   Entrega_3_NLP.ipynb           # E3: shallow learning, CNN/BiRNN con atención y evaluación
 data/tickets/
   raw/  dataprocessed/  features/  embeddings/  export/
