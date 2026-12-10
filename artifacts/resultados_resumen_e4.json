@@ -1,0 +1,140 @@
+{
+  "config": {
+    "dataset": "Andyrasika/TweetSumm-tuned",
+    "modelo_ft": "google/flan-t5-base",
+    "prefijo": "Summarize the following customer support conversation:\n\n",
+    "max_in": 608,
+    "max_out": 96,
+    "lr": 0.0003,
+    "batch": 8,
+    "epocas_max": 10,
+    "semillas": [
+      42,
+      43,
+      44
+    ],
+    "generacion": {
+      "num_beams": 4,
+      "max_new_tokens": 96
+    },
+    "tamanos": {
+      "train": 879,
+      "val": 110,
+      "test": 110
+    },
+    "n_tickets": 200
+  },
+  "tweetsumm_test": [
+    {
+      "modelo": "Lead (1.er turno cliente + agente)",
+      "familia": "Baseline",
+      "detalle": "extractiva, sin modelo",
+      "semillas": 1,
+      "rouge1": 26.931187466772187,
+      "rouge1_std": 0.0,
+      "rouge2": 10.222534590192135,
+      "rouge2_std": 0.0,
+      "rougeL": 21.40835049174736,
+      "rougeL_std": 0.0,
+      "rougeLsum": 24.53011302777563,
+      "rougeLsum_std": 0.0,
+      "palabras": 42.61818181818182
+    },
+    {
+      "modelo": "BART-large-CNN (zero-shot)",
+      "familia": "Zero-shot",
+      "detalle": "facebook/bart-large-cnn",
+      "semillas": 1,
+      "rouge1": 31.53746687312271,
+      "rouge1_std": 0.0,
+      "rouge2": 11.112132742575907,
+      "rouge2_std": 0.0,
+      "rougeL": 25.049112555433688,
+      "rougeL_std": 0.0,
+      "rougeLsum": 29.017190482033627,
+      "rougeLsum_std": 0.0,
+      "palabras": 50.69090909090909
+    },
+    {
+      "modelo": "BART-large-CNN-SAMSum (zero-shot)",
+      "familia": "Zero-shot",
+      "detalle": "philschmid/bart-large-cnn-samsum",
+      "semillas": 1,
+      "rouge1": 35.06829725989901,
+      "rouge1_std": 0.0,
+      "rouge2": 12.008499263268526,
+      "rouge2_std": 0.0,
+      "rougeL": 25.746319090080373,
+      "rougeL_std": 0.0,
+      "rougeLsum": 31.55157935671895,
+      "rougeLsum_std": 0.0,
+      "palabras": 46.53636363636364
+    },
+    {
+      "modelo": "FLAN-T5-base (zero-shot)",
+      "familia": "Zero-shot",
+      "detalle": "google/flan-t5-base",
+      "semillas": 1,
+      "rouge1": 24.354776056404727,
+      "rouge1_std": 0.0,
+      "rouge2": 7.093469649305191,
+      "rouge2_std": 0.0,
+      "rougeL": 19.931595721036494,
+      "rougeL_std": 0.0,
+      "rougeLsum": 22.08010532592879,
+      "rougeLsum_std": 0.0,
+      "palabras": 36.68181818181818
+    },
+    {
+      "modelo": "FLAN-T5-base (fine-tuning)",
+      "familia": "Fine-tuning",
+      "detalle": "lr=0.0003, batch=8, épocas<=10, early stopping, beams=4",
+      "semillas": 3,
+      "rouge1": 43.81665683087937,
+      "rouge1_std": 0.21919093531375483,
+      "rouge2": 20.068163132337187,
+      "rouge2_std": 0.6007400306227219,
+      "rougeL": 37.44140446117035,
+      "rougeL_std": 0.35633342108358435,
+      "rougeLsum": 40.60405978624227,
+      "rougeLsum_std": 0.2664709094955449,
+      "palabras": 36.0
+    }
+  ],
+  "tickets": [
+    {
+      "modelo": "Lead (1.er turno cliente + agente)",
+      "palabras": 121.3,
+      "compresion_%": 98.0218114747675,
+      "rouge1_vs_asunto": 8.772959024283269,
+      "rougeL_vs_asunto": 8.772959024283269
+    },
+    {
+      "modelo": "FLAN-T5-base (fine-tuning)",
+      "palabras": 38.545,
+      "compresion_%": 36.215713835730796,
+      "rouge1_vs_asunto": 16.197231961147015,
+      "rougeL_vs_asunto": 14.8215614091827
+    }
+  ],
+  "entrenamientos": [
+    {
+      "rougeL_val": 41.962972705390676,
+      "epocas": 4.0,
+      "minutos": 14.892842292785645,
+      "semilla": 42
+    },
+    {
+      "rougeL_val": 41.55519067763813,
+      "epocas": 7.0,
+      "minutos": 25.87920316060384,
+      "semilla": 43
+    },
+    {
+      "rougeL_val": 42.05452396582081,
+      "epocas": 7.0,
+      "minutos": 26.47439624071121,
+      "semilla": 44
+    }
+  ]
+}
